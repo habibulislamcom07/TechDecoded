@@ -19,6 +19,7 @@
             --border: #334155;
         }
 
+        /* FIX: Body ko flex banaya taaki footer niche chipak jaye */
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-color);
@@ -26,6 +27,9 @@
             margin: 0;
             padding: 0;
             line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Screen ki puri height cover karega */
         }
 
         a { text-decoration: none; color: inherit; }
@@ -47,7 +51,15 @@
         .nav-links a:hover { color: var(--accent); }
 
         /* --- MAIN CONTAINER --- */
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        /* FIX: flex: 1 lagaya taaki ye bachi hui sari space le le aur footer ko niche push kar de */
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            flex: 1; 
+            width: 100%;
+            box-sizing: border-box;
+        }
 
         /* --- CATEGORIES --- */
         .categories {
@@ -155,7 +167,7 @@
             background-color: var(--card-bg);
             padding: 40px 20px 20px;
             border-top: 1px solid var(--border);
-            margin-top: 40px;
+            margin-top: auto; /* FIX: Isse footer hamesha bottom me rahega */
         }
         .footer-content {
             max-width: 1000px;
@@ -190,6 +202,7 @@
         </div>
     </header>
 
+    <!-- MAIN CONTAINER -->
     <div class="container">
         <!-- CATEGORIES -->
         <div class="categories">
@@ -217,7 +230,7 @@
                     <span class="post-category">Explainers</span>
                     <h3 class="post-title">Why Was WhatsApp Banned? Simple Explanation</h3>
                     <p class="post-desc">Reasons behind WhatsApp bans, rules, and user impact explained simply.</p>
-                    <a href="#" class="btn">Read Article</a>
+                    <a href="whatsapp-ban.html" class="btn">Read Article</a>
                 </div>
             </div>
 
@@ -261,7 +274,7 @@
 
     </div>
 
-    <!-- FOOTER (NICHE) -->
+    <!-- FOOTER -->
     <footer>
         <div class="footer-content">
             <div class="footer-col">
@@ -286,7 +299,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; 2027♥️ TechDecoded. All rights reserved.
+            &copy; 2026♥️ TechDecoded. All rights reserved.
         </div>
     </footer>
 
