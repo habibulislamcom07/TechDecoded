@@ -4,82 +4,291 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechDecoded - Tech Explained</title>
+    <!-- Google Fonts for Professional Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        /* Ye CSS hai, jo website ko sundar banata hai */
+        /* --- CSS STYLING --- */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6; /* Blue */
+            --accent-hover: #2563eb;
+            --border: #334155;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #121212;
-            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
             margin: 0;
             padding: 0;
+            line-height: 1.6;
         }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- HEADER --- */
         header {
-            background-color: #1f1f1f;
-            padding: 20px;
-            text-align: center;
-            border-bottom: 2px solid #00d2ff;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        h1 {
-            margin: 0;
-            color: #00d2ff;
-        }
-        .container {
-            padding: 20px;
-            max-width: 600px;
-            margin: auto;
-        }
-        .post-card {
-            background-color: #1e1e1e;
-            padding: 15px;
-            border-radius: 8px;
+        .logo { font-size: 22px; font-weight: 700; color: var(--accent); }
+        .nav-links { display: flex; gap: 15px; font-size: 14px; font-weight: 500;}
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- MAIN CONTAINER --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* --- CATEGORIES --- */
+        .categories {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
-        .post-card h2 {
-            font-size: 20px;
-            margin-top: 0;
-            color: #ffffff;
+        .category-pill {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.3s;
         }
-        .post-card p {
-            color: #bbbbbb;
+        .category-pill:hover, .category-pill.active {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* --- AD SPACE (MONETIZATION) --- */
+        .ad-space {
+            background-color: #2a2a2a;
+            border: 1px dashed #555;
+            text-align: center;
+            padding: 30px;
+            margin: 20px 0;
+            color: #888;
             font-size: 14px;
+            border-radius: 8px;
         }
+
+        /* --- BLOG GRID --- */
+        .section-title { font-size: 20px; margin-bottom: 15px; border-left: 4px solid var(--accent); padding-left: 10px; }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .post-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+        .post-card:hover { transform: translateY(-5px); }
+        
+        .post-image {
+            width: 100%;
+            height: 160px;
+            background-color: #334155; /* Placeholder color */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+        }
+
+        .post-content { padding: 15px; }
+        .post-category { font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+        .post-title { font-size: 18px; margin: 10px 0; line-height: 1.4; }
+        .post-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 15px; }
+        
         .btn {
             display: inline-block;
-            background-color: #00d2ff;
-            color: #121212;
-            padding: 8px 15px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
             font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+        .btn:hover { background-color: var(--accent-hover); }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0;
+            border: 1px solid var(--border);
+        }
+        .newsletter input {
+            padding: 10px;
+            width: 60%;
+            max-width: 300px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-color);
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* --- FOOTER (NICHE) --- */
+        footer {
+            background-color: var(--card-bg);
+            padding: 40px 20px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col h3 { font-size: 16px; margin-bottom: 15px; color: var(--accent); }
+        .footer-col ul { list-style: none; padding: 0; margin: 0; }
+        .footer-col ul li { margin-bottom: 10px; font-size: 14px; color: var(--text-muted); cursor: pointer;}
+        .footer-col ul li:hover { color: var(--text-main); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
 
+    <!-- HEADER -->
     <header>
-        <h1>TechDecoded</h1>
-        <p>Tech explained in simple language.</p>
+        <div class="logo">TechDecoded</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
     </header>
 
     <div class="container">
-        <h2>Latest Articles</h2>
-
-        <!-- Ye hamara pehla blog post card hai -->
-        <div class="post-card">
-            <h2>Why Was WhatsApp Banned?</h2>
-            <p>Reasons behind WhatsApp bans, rules, and user impact explained simply.</p>
-            <a href="#" class="btn">Read More</a>
+        <!-- CATEGORIES -->
+        <div class="categories">
+            <div class="category-pill active">All</div>
+            <div class="category-pill">Explainers</div>
+            <div class="category-pill">Video Editing</div>
+            <div class="category-pill">AI Tools</div>
+            <div class="category-pill">Tech News</div>
+            <div class="category-pill">How-To</div>
         </div>
 
-        <!-- Ye hamara dusra blog post card hai -->
-        <div class="post-card">
-            <h2>Top 3 Video Editing Tools</h2>
-            <p>The best tools to start your video editing journey today.</p>
-            <a href="#" class="btn">Read More</a>
+        <!-- TOP AD SPACE (Monetization) -->
+        <div class="ad-space">
+            Advertisement Space (Google AdSense)
         </div>
+
+        <!-- BLOG POSTS SECTION -->
+        <h2 class="section-title">Latest Articles</h2>
+        <div class="blog-grid">
+            
+            <!-- Post 1 -->
+            <div class="post-card">
+                <div class="post-image">Image Placeholder</div>
+                <div class="post-content">
+                    <span class="post-category">Explainers</span>
+                    <h3 class="post-title">Why Was WhatsApp Banned? Simple Explanation</h3>
+                    <p class="post-desc">Reasons behind WhatsApp bans, rules, and user impact explained simply.</p>
+                    <a href="#" class="btn">Read Article</a>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="post-card">
+                <div class="post-image">Image Placeholder</div>
+                <div class="post-content">
+                    <span class="post-category">Video Editing</span>
+                    <h3 class="post-title">Top 3 Video Editing Tools for Beginners</h3>
+                    <p class="post-desc">The best tools to start your video editing journey today, completely free.</p>
+                    <a href="#" class="btn">Read Article</a>
+                </div>
+            </div>
+
+            <!-- Post 3 -->
+            <div class="post-card">
+                <div class="post-image">Image Placeholder</div>
+                <div class="post-content">
+                    <span class="post-category">AI Tools</span>
+                    <h3 class="post-title">Best AI Tools to Increase Productivity</h3>
+                    <p class="post-desc">Top AI tools that will save your time and make you work smarter.</p>
+                    <a href="#" class="btn">Read Article</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MIDDLE AD SPACE (Monetization) -->
+        <div class="ad-space">
+            Sponsored / Affiliate Link Space
+        </div>
+
+        <!-- NEWSLETTER SECTION -->
+        <div class="newsletter">
+            <h2>Join Our Newsletter</h2>
+            <p style="color: var(--text-muted); font-size: 14px;">Get the latest tech news and tutorials directly in your inbox.</p>
+            <br>
+            <input type="email" placeholder="Enter your email">
+            <button class="btn" style="border: none; cursor: pointer;">Subscribe</button>
+        </div>
+
     </div>
+
+    <!-- FOOTER (NICHE) -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>TechDecoded</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Explaining complex tech in simple language.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Categories</h3>
+                <ul>
+                    <li>Explainers</li>
+                    <li>Video Editing</li>
+                    <li>AI Tools</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Privacy Policy</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2027♥️ TechDecoded. All rights reserved.
+        </div>
+    </footer>
 
 </body>
 </html>
